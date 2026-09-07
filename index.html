@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>即時時間與日期</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .clock {
+      font-size: clamp(1rem, 3.5vw, 3rem); /* 自動調節字體大小 */
+      font-weight: 500;
+      white-space: nowrap; /* 強制單一行顯示 */
+      font-variant-numeric: tabular-nums; /* 等寬數字，避免每秒跳動時晃動 */
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="clock" class="clock"></div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      
+      // 星期列表 (縮寫)
+      const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const weekDay = daysOfWeek[now.getDay()];
+
+      // 補零處理 (例如 5 日補成 05 日)
+      const day = String(now.getDate()).padStart(2, '0');
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const year = now.getFullYear();
+      
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      
+      // 格式：日/月/年 (星期) 時:分:秒
+      document.getElementById('clock').textContent = `${day}/${month}/${year} (${weekDay}) ${hours}:${minutes}:${seconds}`;
+    }
+
+    // 頁面載入時立即更新一次
+    updateClock();
+    // 每 1000 毫秒 (1 秒) 自動刷新
+    setInterval(updateClock, 1000);
+  </script>
+
+</body>
+</html>
