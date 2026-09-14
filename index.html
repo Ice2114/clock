@@ -26,8 +26,11 @@
       font-size: clamp(1rem, 3.5vw, 3rem); /* 自動調節字體大小 */
       font-weight: 500;
       white-space: nowrap; /* 強制單一行顯示 */
-      font-variant-numeric: tabular-nums; /* 等寬數字，避免每秒跳動時晃動 */
+      font-variant-numeric: tabular-nums; /* 等寬數字，避免晃動 */
       letter-spacing: 2px;
+      
+      /* 新增：文字筆劃邊框（外描邊） */
+      -webkit-text-stroke: 1.5px #888888; /* 灰色描邊（可調整像素粗細與色號） */
     }
   </style>
 </head>
@@ -50,10 +53,9 @@
       
       const hours = String(now.getHours()).padStart(2, '0');
       const minutes = String(now.getMinutes()).padStart(2, '0');
-      const seconds = String(now.getSeconds()).padStart(2, '0');
       
-      // 格式：日/月/年 (星期) 時:分:秒
-      document.getElementById('clock').textContent = `${day}/${month}/${year} (${weekDay}) ${hours}:${minutes}:${seconds}`;
+      // 格式：日/月/年 (星期) 時:分 (不含秒數)
+      document.getElementById('clock').textContent = `${day}/${month}/${year} (${weekDay}) ${hours}:${minutes}`;
     }
 
     // 頁面載入時立即更新一次
